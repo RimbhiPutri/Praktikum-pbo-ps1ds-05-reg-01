@@ -2,6 +2,7 @@ package classes;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
+import java.sql.ResultSet; 
 import java.sql.Statement;
 
 public class JDBC {
@@ -49,6 +50,21 @@ public class JDBC {
         } catch (Exception e) {
             message = e.getMessage();
         }
+    }
+
+    // 2. TAMBAHAN METHOD BARU UNTUK SELECT (MENGAMBIL DATA)
+    public ResultSet getData(String query) {
+        ResultSet rs = null;
+        try {
+            if (stmt == null) {
+                message = "Statement belum siap (koneksi gagal)";
+                return null;
+            }
+            rs = stmt.executeQuery(query);
+        } catch (Exception e) {
+            message = e.getMessage();
+        }
+        return rs;
     }
 
     // Method untuk menutup Statement dan Connection setelah selesai digunakan
